@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contrast Kit · Color accessibility tools</title>
+    <link rel="icon" href="logo.svg" />
+    <meta
+      name="description"
+      content="Test WCAG color contrast, simulate color vision differences, generate palettes and audit CSS color variables in your browser."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="colors.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#checker"
+          ><img src="logo.svg" width="34" height="34" alt="" />Contrast Kit</a
+        >
+        <nav>
+          <a href="#checker"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M12 3v18" /></svg
+            >Checker</a
+          ><a href="#palette"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4h6v16H3z M9 4h6v16H9 M15 4h6v16h-6" /></svg
+            >Palette</a
+          ><a href="#audit"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6l2 2 4-5M12 6h9M3 17l2 2 4-5M12 17h9" /></svg
+            >Audit</a
+          >
+        </nav>
+        <button id="export" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          >Export CSS
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="checker">
+        <div class="heading">
+          <div>
+            <h1>Contrast checker</h1>
+            <p>Check text and background colors against WCAG 2.2.</p>
+          </div>
+          <button id="reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 1 7" /></svg
+            >Reset
+          </button>
+        </div>
+        <div class="grid">
+          <div class="card inputs">
+            <div class="pair">
+              <div class="field">
+                <label for="fgHex" id="fgLabel">Text color</label>
+                <div class="control">
+                  <input
+                    type="color"
+                    id="fg"
+                    value="#281B56"
+                    aria-labelledby="fgLabel"
+                  /><input
+                    id="fgHex"
+                    spellcheck="false"
+                    maxlength="7"
+                    value="#281B56"
+                    aria-labelledby="fgLabel"
+                  /><button data-copy="fg" aria-label="Copy text color hex">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 9h11v12H9z M15 6V3H4v12h2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <button class="round" id="swap" aria-label="Swap colors">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 8h17l-4-4M21 16H4l4 4" />
+                </svg>
+              </button>
+              <div class="field">
+                <label for="bgHex" id="bgLabel">Background</label>
+                <div class="control">
+                  <input
+                    type="color"
+                    id="bg"
+                    value="#C5B6FF"
+                    aria-labelledby="bgLabel"
+                  /><input
+                    id="bgHex"
+                    spellcheck="false"
+                    maxlength="7"
+                    value="#C5B6FF"
+                    aria-labelledby="bgLabel"
+                  /><button data-copy="bg" aria-label="Copy background hex">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M9 9h11v12H9z M15 6V3H4v12h2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="error" id="invalid" role="alert" hidden>
+              Enter a 3 or 6 digit hex color.
+            </div>
+            <div class="result" aria-live="polite">
+              <div>
+                <h2>Contrast ratio</h2>
+                <strong id="ratio"></strong>
+              </div>
+              <div id="grade"></div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>WCAG 2.2</th>
+                  <th>AA</th>
+                  <th>AAA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Normal text</th>
+                  <td id="aa"></td>
+                  <td id="aaa"></td>
+                </tr>
+                <tr>
+                  <th>Large text</th>
+                  <td id="large"></td>
+                  <td id="large3"></td>
+                </tr>
+                <tr>
+                  <th>UI components</th>
+                  <td id="ui"></td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+            <button id="fix" class="primary" hidden>
+              Adjust text to meet AA</button
+            ><button id="apply" class="outline" hidden>Update audit</button>
+          </div>
+          <div class="card preview">
+            <div class="row">
+              <h2>Live preview</h2>
+              <label class="select"
+                ><select id="vision" aria-label="Simulate color vision">
+                  <option>Normal vision</option>
+                  <option>Protanopia</option>
+                  <option>Deuteranopia</option>
+                  <option>Tritanopia</option>
+                  <option>Grayscale</option>
+                </select></label
+              >
+            </div>
+            <div id="sample">
+              <div class="ripple" aria-hidden="true"></div>
+              <strong>Aa</strong>
+              <h3>Design for everyone.</h3>
+              <div>Good contrast makes text easier to read.</div>
+              <span>Sample button</span>
+            </div>
+            <div class="row sample-controls">
+              <label for="size">Text size</label
+              ><input
+                id="size"
+                type="range"
+                min="12"
+                max="28"
+                value="16"
+              /><output id="px">16 px</output>
+            </div>
+            <p id="note" hidden>
+              Approximate simulation. Scores use your original colors.
+            </p>
+          </div>
+        </div>
+        <div class="card shades">
+          <div class="row">
+            <h2>Background shades</h2>
+            <a href="#palette">Open palette</a>
+          </div>
+          <div class="strip" id="quick"></div>
+        </div>
+      </section>
+      <section id="palette" hidden>
+        <h1>Palette generator</h1>
+        <p>Build an 11-step scale. Choose a shade to test it in the checker.</p>
+        <div class="card">
+          <div class="row seed">
+            <div class="field">
+              <label for="seedHex" id="seedLabel">Base color</label>
+              <div class="control">
+                <input
+                  type="color"
+                  id="seed"
+                  value="#C5B6FF"
+                  aria-labelledby="seedLabel"
+                /><input
+                  id="seedHex"
+                  spellcheck="false"
+                  maxlength="7"
+                  value="#C5B6FF"
+                  aria-labelledby="seedLabel"
+                /><button data-copy="seed" aria-label="Copy base color hex">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 9h11v12H9z M15 6V3H4v12h2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <button class="outline" id="random">Random color</button
+            ><button class="outline" id="use">Use checker background</button>
+          </div>
+          <p class="error" id="seedError" hidden>
+            Enter a 3 or 6 digit hex color.
+          </p>
+          <div id="scale"></div>
+          <p>
+            Each swatch shows its contrast with black and white text. Choose a
+            swatch to use the stronger pair.
+          </p>
+        </div>
+      </section>
+      <section id="audit" hidden>
+        <h1>Design system audit</h1>
+        <p>
+          Compare every pair of solid colors in your CSS variables. Your data
+          stays in this browser.
+        </p>
+        <div class="card audit">
+          <label for="css">CSS color tokens</label
+          ><textarea id="css" spellcheck="false"></textarea>
+          <div class="row">
+            <p>
+              Use 2–40 unique variable names with 3 or 6 digit hex values. Last
+              declaration wins.
+            </p>
+            <button id="example" class="outline">Load example</button>
+          </div>
+          <p id="warnings" role="status"></p>
+        </div>
+        <div class="card">
+          <div class="row">
+            <h2 id="summary"></h2>
+            <div class="row">
+              <label class="select"
+                ><select id="target" aria-label="Contrast target">
+                  <option value="4.5">AA normal · 4.5</option>
+                  <option value="3">AA large · 3</option>
+                  <option value="7">AAA normal · 7</option>
+                </select></label
+              ><label><input type="checkbox" id="fail" /> Fails only</label>
+            </div>
+          </div>
+          <div id="pairs"></div>
+        </div>
+      </section>
+      <footer>
+        <span
+          >Built by
+          <a href="https://github.com/oraldo-doci">Oraldo Doci</a></span
+        ><a
+          href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+          >WCAG guidelines</a
+        ><a href="https://github.com/oraldo-doci/contrast-kit">GitHub</a>
+      </footer>
+    </main>
+    <dialog aria-labelledby="dialogTitle">
+      <div class="row">
+        <h2 id="dialogTitle">Export CSS</h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <textarea id="out" readonly aria-label="CSS variables"></textarea>
+      <div class="row">
+        <button id="download" class="outline">Download .css</button
+        ><button class="primary" id="copy">Copy CSS</button>
+      </div>
+      <div role="status" id="copied"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
