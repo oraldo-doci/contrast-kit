@@ -1,8 +1,22 @@
 # Contrast Kit
 
+[![Tests](https://github.com/oraldo-doci/contrast-kit/actions/workflows/test.yml/badge.svg)](https://github.com/oraldo-doci/contrast-kit/actions/workflows/test.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-6042dc)](LICENSE)
+
+![Contrast Kit. Check contrast and audit color tokens.](docs/social-preview.png)
+
 [Open Contrast Kit](https://oraldo-doci.github.io/contrast-kit/)
 
 A browser tool for checking text contrast, building color scales and finding hard-to-read combinations in CSS design tokens. Everything runs locally in the browser. No framework, external API or build step.
+
+<details>
+<summary>Preview the checker, audit and palette</summary>
+
+![Three views of Contrast Kit, showing a passing contrast ratio, a CSS token audit and an eleven-shade palette.](media/demo.gif)
+
+[Checker screenshot](media/checker.png) · [Audit screenshot](media/audit.png) · [Palette screenshot](media/palette.png)
+
+</details>
 
 ## Try it
 
@@ -56,6 +70,10 @@ node --test tests/colors.test.cjs
 - `docs/colors.js` contains contrast math, simulations, palette generation and token parsing.
 - `docs/app.js` handles UI events and export.
 - GitHub Pages serves `docs/` from the main branch.
+
+See [Contributing](CONTRIBUTING.md) to submit changes and the [roadmap](ROADMAP.md) for planned features.
+
+The application code is available under the [MIT License](LICENSE).
 
 ## References
 
